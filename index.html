@@ -1,1 +1,54 @@
 <h1>stopwatch</h1>
+<p id="display">00:00.00</p>
+<button>Start</button>
+<button>Stop</button>
+<button>Reset</button>
+<script>
+let elapsed = 0;
+let started = 0;
+let timer = null;
+
+function update() {
+    let time = elapsed;
+    if (timer !== null) {
+        time += performance.now() - started;
+    }
+
+    let minutes = Math.floor(time / 60000);
+    let seconds = Math.floor(time / 1000) % 60;
+    let hundredths = Math.floor(time / 10) % 100;
+
+    document.getElementById("display").textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0") + "." +
+        String(hundredths).padStart(2, "0");
+}
+
+const buttons = document.querySelectorAll("button");
+
+buttons[0].onclick = function() {
+    if (timer === null) {
+        started = performance.now();
+        timer = setInterval(update, 10);
+    }
+};
+
+buttons[1].onclick = function() {
+    if (timer !== null) {
+        elapsed += performance.now() - started;
+        clearInterval(timer);
+        timer = null;
+        update();
+    }
+};
+
+buttons[2].onclick = function() {
+    clearInterval(timer);
+    timer = null;
+    elapsed = 0;
+    update();
+};
+</script>
+
+
+This code gives your stopwatch three functions:
